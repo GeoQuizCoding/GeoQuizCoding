@@ -1,30 +1,39 @@
 // Učitavanje sadržaja u aplikaciju. Sav sadržaj je u mapi content/ i ugrađuje se
 // u aplikaciju pri izgradnji (bez servera i bez mrežnih zahtjeva).
-// U razvojnom načinu podatke provjeravamo zod shemama i greške jasno ispisujemo u konzolu;
-// prije objave ih ionako provjerava npm run validiraj.
+// Podatke provjeravamo zod shemama i u objavljenoj verziji, ne samo u razvoju:
+// npr. država s pokvarenim pitanjem tada se preskoči i na karti piše "uskoro",
+// umjesto da se kviz sruši kod igrača. Prije objave ih ionako provjerava npm run validiraj.
 import type { z } from 'zod'
 import pravilaJson from '../../content/rules.json'
+import { prijaviGresku } from '../greske/prijavi.ts'
 import { DrzavaShema, PravilaShema, type Drzava, type Jezik, type Pravila, type Tekst } from './shema.ts'
 
 function provjeri<T>(shema: z.ZodType<T>, podaci: unknown, izvor: string): T | undefined {
-  if (!import.meta.env.DEV) return podaci as T
   const r = shema.safeParse(podaci)
   if (r.success) return r.data
   const popis = r.error.issues.map((g) => `  - ${g.path.map(String).join('.') || '(cijela datoteka)'}: ${g.message}`).join('\n')
-  console.error(`Sadržaj u ${izvor} ne valja (pokreni npm run validiraj):\n${popis}`)
+  prijaviGresku('sadrzaj', r.error, `Sadržaj u ${izvor} ne valja (pokreni npm run validiraj):\n${popis}`)
   return undefined
 }
 
+/**
+ * Iz učitanih JSON datoteka država (putanja -> sadržaj) složi popis ispravnih država po ISO kodu.
+ * Neispravne se preskaču i prijavljuju; aplikacija radi dalje s ostalima.
+ */
+export function procitajDrzave(datoteke: Record<string, unknown>): Map<string, Drzava> {
+  const rezultat = new Map<string, Drzava>()
+  for (const [putanja, podaci] of Object.entries(datoteke)) {
+    const drzava = provjeri(DrzavaShema, podaci, putanja)
+    if (drzava) rezultat.set(drzava.iso, drzava)
+  }
+  return rezultat
+}
+
+// Bez pravila igra ne može raditi, pa neispravna pravila samo prijavimo i koristimo kakva jesu.
 const pravila: Pravila = provjeri(PravilaShema, pravilaJson, 'content/rules.json') ?? (pravilaJson as Pravila)
 
 // Sve datoteke content/countries/*.json, ugrađene pri izgradnji.
-const datoteke = import.meta.glob<unknown>('/content/countries/*.json', { eager: true, import: 'default' })
-
-const drzave = new Map<string, Drzava>()
-for (const [putanja, podaci] of Object.entries(datoteke)) {
-  const drzava = provjeri(DrzavaShema, podaci, putanja)
-  if (drzava) drzave.set(drzava.iso, drzava)
-}
+const drzave = procitajDrzave(import.meta.glob<unknown>('/content/countries/*.json', { eager: true, import: 'default' }))
 
 /** Pravila igre iz content/rules.json. */
 export function dohvatiPravila(): Pravila {
