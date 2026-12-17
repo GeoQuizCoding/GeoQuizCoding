@@ -1,0 +1,8 @@
+# Postavke za Netlify: kako se aplikacija gradi i koja se mapa objavljuje.
+[build]
+  # Prije objave provjeri sadržaj i testove; ako nešto ne valja, stara verzija ostaje online.
+  command = "npm run validiraj && npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

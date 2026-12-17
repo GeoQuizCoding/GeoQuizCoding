@@ -1,0 +1,94 @@
+// App drži koji je ekran trenutno prikazan i napredak igrača (jedan izvor istine).
+// Namjerno bez routera: navigacija je obično stanje (lakše pakiranje za mobitel, manje dijelova).
+import { useCallback, useState } from 'react'
+import EkranKarta from './ekrani/EkranKarta.tsx'
+import EkranKviz from './ekrani/EkranKviz.tsx'
+import EkranRezultat from './ekrani/EkranRezultat.tsx'
+import type { KodKontinenta } from './karta/tipovi.ts'
+import { dohvatiDrzavu, dohvatiPravila } from './sadrzaj/ucitaj.ts'
+import { jeKontinentOtkljucan, noviOtkljucani } from './igra/otkljucavanje.ts'
+import { useNapredak } from './napredak/useNapredak.ts'
+import { ukupnoZvjezdica } from './napredak/logika.ts'
+import { tekstovi } from './i18n/hr.ts'
+
+type Ekran =
+  | { vrsta: 'karta' }
+  | { vrsta: 'kviz'; iso: string }
+  | {
+      vrsta: 'rezultat'
+      iso: string
+      tocnih: number
+      ukupno: number
+      noviRekord: boolean
+      prijasnjeZvjezdice: number
+      otkljucani: KodKontinenta[]
+    }
+
+const pravila = dohvatiPravila()
+
+export default function App() {
+  const [ekran, setEkran] = useState<Ekran>({ vrsta: 'karta' })
+  const { napredak, zabiljezi, obrisi } = useNapredak(pravila)
+  const ukupnoZvj = ukupnoZvjezdica(napredak)
+
+  // Država na zaključanom kontinentu ne smije otvoriti kviz, bez obzira odakle dolazi zahtjev.
+  const smijeIgrati = (iso: string) => {
+    const drzava = dohvatiDrzavu(iso)
+    return !drzava || jeKontinentOtkljucan(drzava.kontinent, pravila, ukupnoZvj)
+  }
+
+  const naKartu = useCallback(() => setEkran({ vrsta: 'karta' }), [])
+  const otvoriKviz = (iso: string) => {
+    if (smijeIgrati(iso)) setEkran({ vrsta: 'kviz', iso })
+  }
+
+  function zavrsiKviz(iso: string, tocnih: number, ukupno: number) {
+    const prije = ukupnoZvj
+    const r = zabiljezi(iso, tocnih, ukupno)
+    setEkran({
+      vrsta: 'rezultat',
+      iso,
+      tocnih,
+      ukupno,
+      noviRekord: r.noviRekord,
+      prijasnjeZvjezdice: r.prijasnjeZvjezdice,
+      otkljucani: noviOtkljucani(pravila, prije, ukupnoZvjezdica(r.napredak)),
+    })
+  }
+
+  return (
+    <div className="aplikacija">
+      <header className="zaglavlje">
+        <h1 className="zaglavlje__naslov">{tekstovi.aplikacija.naslov}</h1>
+      </header>
+
+      <main className="sadrzaj">
+        {ekran.vrsta === 'karta' && (
+          <EkranKarta napredak={napredak} onOdaberiDrzavu={otvoriKviz} onObrisiNapredak={obrisi} />
+        )}
+
+        {/* Dvostruka zaštita: kviz za zaključani kontinent se ne prikazuje ni kad bi stanje nekako bilo 'kviz'. */}
+        {ekran.vrsta === 'kviz' && smijeIgrati(ekran.iso) && (
+          <EkranKviz
+            iso={ekran.iso}
+            onZavrsi={(tocnih, ukupno) => zavrsiKviz(ekran.iso, tocnih, ukupno)}
+            onOdustani={naKartu}
+          />
+        )}
+
+        {ekran.vrsta === 'rezultat' && (
+          <EkranRezultat
+            iso={ekran.iso}
+            tocnih={ekran.tocnih}
+            ukupno={ekran.ukupno}
+            noviRekord={ekran.noviRekord}
+            prijasnjeZvjezdice={ekran.prijasnjeZvjezdice}
+            otkljucani={ekran.otkljucani}
+            onIgrajPonovno={() => otvoriKviz(ekran.iso)}
+            onNatrag={naKartu}
+          />
+        )}
+      </main>
+    </div>
+  )
+}

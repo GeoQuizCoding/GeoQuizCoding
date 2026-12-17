@@ -1,0 +1,675 @@
+/* Globalni stil. Boje i razmaci su CSS varijable, pa se izgled mijenja na jednom mjestu.
+   Mobile-first: osnovni stil je za mobitel, veći ekrani dobivaju samo više prostora. */
+:root {
+  --boja-pozadina: #f4f7fb;
+  --boja-povrsina: #ffffff;
+  --boja-tekst: #1c2733;
+  --boja-tekst-blagi: #5b6b7c;
+  --boja-primarna: #1f6feb;
+  --boja-primarna-tamna: #1858bd;
+  --boja-rub: #d8e0ea;
+  --boja-zaglavlje: #12395e;
+  --boja-zaglavlje-tekst: #ffffff;
+  --boja-more: #dcebf7;
+  --boja-granica: #ffffff;
+  --boja-tocno: #1a7f37;
+  --boja-tocno-pozadina: #dafbe1;
+  --boja-krivo: #cf222e;
+  --boja-krivo-pozadina: #ffebe9;
+  --boja-zvjezdica: #f5b301;
+  --boja-zvjezdica-ugasena: #d8e0ea;
+
+  --razmak: 1rem;
+  --radijus: 12px;
+  --max-sirina: 900px;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--boja-tekst);
+  background: var(--boja-pozadina);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.aplikacija {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.zaglavlje {
+  background: var(--boja-zaglavlje);
+  color: var(--boja-zaglavlje-tekst);
+  padding: var(--razmak);
+  text-align: center;
+}
+
+.zaglavlje__naslov {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sadrzaj {
+  width: 100%;
+  max-width: var(--max-sirina);
+  margin: 0 auto;
+  padding: var(--razmak);
+  flex: 1;
+}
+
+.ekran {
+  background: var(--boja-povrsina);
+  border: 1px solid var(--boja-rub);
+  border-radius: var(--radijus);
+  padding: calc(var(--razmak) * 1.5) var(--razmak);
+  text-align: center;
+}
+
+.ekran__naslov {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.ekran__opis {
+  margin: 0 0 var(--razmak);
+  color: var(--boja-tekst-blagi);
+}
+
+/* Karta svijeta (korak 2) */
+.ekran--karta {
+  padding-left: calc(var(--razmak) / 2);
+  padding-right: calc(var(--razmak) / 2);
+}
+
+.karta {
+  position: relative;
+  border: 1px solid var(--boja-rub);
+  border-radius: var(--radijus);
+  overflow: hidden;
+  background: var(--boja-more);
+}
+
+.karta__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.karta__svg:active {
+  cursor: grabbing;
+}
+
+.karta__more {
+  fill: var(--boja-more);
+}
+
+.karta__drzava {
+  fill: var(--boja-drzave);
+  stroke: var(--boja-granica);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.karta__drzava--klikabilna {
+  cursor: pointer;
+}
+
+.karta__drzava--klikabilna:hover,
+.karta__drzava--klikabilna:focus-visible {
+  fill: color-mix(in srgb, var(--boja-drzave) 60%, white);
+  stroke: var(--boja-tekst);
+  stroke-width: 1.2;
+  outline: none;
+}
+
+.karta__kontrole {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.karta__gumb {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--boja-tekst);
+  background: var(--boja-povrsina);
+  border: 1px solid var(--boja-rub);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+
+.karta__gumb:hover {
+  background: var(--boja-pozadina);
+}
+
+.karta__gumb:focus-visible {
+  outline: 3px solid var(--boja-primarna);
+  outline-offset: 1px;
+}
+
+.karta__tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 0.25rem 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  background: rgb(18 57 94 / 0.92);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.karta-poruka {
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--razmak);
+  padding: var(--razmak);
+  color: var(--boja-tekst-blagi);
+  border: 2px dashed var(--boja-rub);
+  border-radius: var(--radijus);
+}
+
+.karta-poruka p {
+  margin: 0;
+}
+
+.karta-uputa {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--boja-tekst-blagi);
+}
+
+.legenda {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+
+.legenda__stavka {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legenda__boja {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgb(0 0 0 / 0.15);
+}
+
+.rezultat__broj {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0.5rem 0 0;
+}
+
+.gumbi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.gumb {
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--boja-primarna);
+  border: none;
+  border-radius: var(--radijus);
+  cursor: pointer;
+}
+
+.gumb:hover {
+  background: var(--boja-primarna-tamna);
+}
+
+.gumb:focus-visible {
+  outline: 3px solid var(--boja-primarna);
+  outline-offset: 2px;
+}
+
+.gumb--sporedni {
+  color: var(--boja-primarna);
+  background: transparent;
+  border: 2px solid var(--boja-primarna);
+}
+
+.gumb--sporedni:hover {
+  background: var(--boja-pozadina);
+}
+
+/* Kviz (korak 4) */
+.kviz {
+  text-align: left;
+}
+
+.kviz__vrh {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--boja-tekst-blagi);
+}
+
+.kviz__drzava {
+  font-weight: 600;
+}
+
+.kviz__traka {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 0.4rem 0 1rem;
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--boja-rub);
+}
+
+.kviz__traka::-webkit-progress-bar {
+  background: var(--boja-rub);
+}
+
+.kviz__traka::-webkit-progress-value {
+  background: var(--boja-primarna);
+  transition: width 0.3s ease;
+}
+
+.kviz__traka::-moz-progress-bar {
+  background: var(--boja-primarna);
+}
+
+.kviz__kategorija {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--boja-primarna-tamna);
+  background: color-mix(in srgb, var(--boja-primarna) 12%, white);
+  border-radius: 999px;
+}
+
+.kviz__pitanje {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.odgovori {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.odgovor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  color: var(--boja-tekst);
+  background: var(--boja-povrsina);
+  border: 2px solid var(--boja-rub);
+  border-radius: var(--radijus);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.odgovor:not(:disabled):hover {
+  border-color: var(--boja-primarna);
+  background: color-mix(in srgb, var(--boja-primarna) 6%, white);
+}
+
+.odgovor:focus-visible {
+  outline: 3px solid var(--boja-primarna);
+  outline-offset: 2px;
+}
+
+.odgovor:disabled {
+  cursor: default;
+}
+
+.odgovor--tocan {
+  color: var(--boja-tocno);
+  font-weight: 600;
+  background: var(--boja-tocno-pozadina);
+  border-color: var(--boja-tocno);
+}
+
+.odgovor--krivi {
+  color: var(--boja-krivo);
+  font-weight: 600;
+  background: var(--boja-krivo-pozadina);
+  border-color: var(--boja-krivo);
+}
+
+.odgovor--ugasen {
+  opacity: 0.55;
+}
+
+.odgovor__ikona {
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.kviz__poruka {
+  min-height: 1.5em;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+.kviz__poruka--tocno {
+  color: var(--boja-tocno);
+}
+
+.kviz__poruka--netocno {
+  color: var(--boja-krivo);
+}
+
+/* Potvrda (modal) */
+.potvrda {
+  width: min(92vw, 380px);
+  padding: 1.5rem 1.25rem;
+  color: var(--boja-tekst);
+  text-align: center;
+  border: none;
+  border-radius: var(--radijus);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.25);
+}
+
+.potvrda::backdrop {
+  background: rgb(18 57 94 / 0.45);
+}
+
+.potvrda__naslov {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.potvrda__opis {
+  margin: 0 0 1.25rem;
+  color: var(--boja-tekst-blagi);
+}
+
+.potvrda .gumbi {
+  flex-direction: column;
+}
+
+.gumb--opasno {
+  background: var(--boja-krivo);
+}
+
+.gumb--opasno:hover {
+  background: color-mix(in srgb, var(--boja-krivo) 85%, black);
+}
+
+/* Rezultat: zvjezdice i kartica "Znate li da" */
+.zvjezdice {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.zvjezdica {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--boja-zvjezdica-ugasena);
+}
+
+.zvjezdica--upaljena {
+  color: var(--boja-zvjezdica);
+  text-shadow: 0 2px 6px rgb(245 179 1 / 0.4);
+  animation: upali-zvjezdicu 0.45s ease-out both;
+}
+
+@keyframes upali-zvjezdicu {
+  0% {
+    color: var(--boja-zvjezdica-ugasena);
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    color: var(--boja-zvjezdica);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zvjezdica--upaljena {
+    animation: none;
+  }
+
+  .kviz__traka::-webkit-progress-value {
+    transition: none;
+  }
+}
+
+.rezultat__poruka {
+  margin: 0.25rem 0 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.znate-li-da {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  background: #fff8e1;
+  border-left: 5px solid var(--boja-zvjezdica);
+  border-radius: var(--radijus);
+}
+
+.znate-li-da__naslov {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.znate-li-da__tekst {
+  margin: 0;
+}
+
+/* Korak 5: traka napretka, postavke, poruka na karti */
+.traka-napretka {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 var(--razmak);
+  padding: 0.5rem 0.75rem;
+  background: #fff8e1;
+  border: 1px solid #f3dc8f;
+  border-radius: var(--radijus);
+  text-align: left;
+}
+
+.traka-napretka__ukupno {
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #a86f00;
+}
+
+.traka-napretka__cilj {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.traka-napretka__postavke {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
+.postavke {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin: -0.5rem 0 var(--razmak);
+}
+
+.gumb--malen {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+}
+
+.karta-omot {
+  position: relative;
+}
+
+.obavijest-mjesto {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.obavijest {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  max-width: 100%;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(18 57 94 / 0.94);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  font-size: 0.9rem;
+  animation: pojavi-obavijest 0.2s ease-out;
+}
+
+@keyframes pojavi-obavijest {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.legenda--igra {
+  margin-top: 0.4rem;
+  color: var(--boja-tekst-blagi);
+}
+
+.legenda__stavka--zakljucano {
+  color: var(--boja-tekst-blagi);
+}
+
+.rezultat__rekord {
+  display: inline-block;
+  margin: 0 0 0.25rem;
+  padding: 0.2rem 0.8rem;
+  font-weight: 700;
+  color: #7a5200;
+  background: var(--boja-zvjezdica);
+  border-radius: 999px;
+}
+
+.rezultat__zadrzano {
+  margin: -0.75rem 0 1.25rem;
+  color: var(--boja-tekst-blagi);
+}
+
+.rezultat__otkljucano {
+  margin: 0 0 1.25rem;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  color: var(--boja-tocno);
+  background: var(--boja-tocno-pozadina);
+  border-radius: var(--radijus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obavijest {
+    animation: none;
+  }
+}
+
+/* Veći ekrani: gumbi jedan do drugog, više prostora. */
+@media (min-width: 600px) {
+  .zaglavlje__naslov {
+    font-size: 2rem;
+  }
+
+  .sadrzaj {
+    padding: calc(var(--razmak) * 2);
+  }
+
+  .ekran {
+    padding: calc(var(--razmak) * 2);
+  }
+
+  .karta__kontrole {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .karta__gumb {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
+
+  .gumbi {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .kviz__pitanje {
+    font-size: 1.4rem;
+  }
+
+  .odgovori {
+    grid-template-columns: 1fr 1fr;
+  }
+}

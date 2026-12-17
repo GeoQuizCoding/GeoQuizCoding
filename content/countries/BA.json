@@ -1,0 +1,279 @@
+{
+  "iso": "BA",
+  "kontinent": "EU",
+  "naziv": {
+    "hr": "Bosna i Hercegovina",
+    "en": "Bosnia and Herzegovina"
+  },
+  "znateLiDa": [
+    {
+      "hr": "Sarajevo je imalo jedan od prvih električnih tramvaja u Europi, u prometu od 1895. godine.",
+      "en": "Sarajevo had one of the first electric trams in Europe, running since 1895."
+    },
+    {
+      "hr": "Stari most u Mostaru izgrađen je 1566., srušen 1993. i ponovno otvoren 2004. Skakanje s mosta u Neretvu tradicija je duga stoljećima.",
+      "en": "The Old Bridge in Mostar was built in 1566, destroyed in 1993 and reopened in 2004. Diving from the bridge into the Neretva is a centuries-old tradition."
+    },
+    {
+      "hr": "U Nacionalnom parku Sutjeska nalazi se Perućica, jedna od posljednjih prašuma u Europi.",
+      "en": "Sutjeska National Park is home to Perućica, one of the last primeval forests in Europe."
+    }
+  ],
+  "pitanja": [
+    {
+      "id": "BA-001",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji je glavni grad Bosne i Hercegovine?",
+        "en": "What is the capital of Bosnia and Herzegovina?"
+      },
+      "odgovori": {
+        "hr": [
+          "Sarajevo",
+          "Mostar",
+          "Banja Luka",
+          "Tuzla"
+        ],
+        "en": [
+          "Sarajevo",
+          "Mostar",
+          "Banja Luka",
+          "Tuzla"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "geografija",
+      "tezina": 1
+    },
+    {
+      "id": "BA-002",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Kako se zove jelo od malih valjčića mljevenog mesa koje se poslužuje u somunu s lukom?",
+        "en": "What is the dish of small minced-meat rolls served in somun flatbread with onions called?"
+      },
+      "odgovori": {
+        "hr": [
+          "Ćevapi",
+          "Sarma",
+          "Burek",
+          "Begova čorba"
+        ],
+        "en": [
+          "Ćevapi",
+          "Sarma",
+          "Burek",
+          "Bey's soup"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "hrana",
+      "tezina": 1,
+      "izvor": "https://hr.wikipedia.org/wiki/%C4%86evapi"
+    },
+    {
+      "id": "BA-003",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Preko koje rijeke prelazi Stari most u Mostaru?",
+        "en": "Which river does the Old Bridge in Mostar cross?"
+      },
+      "odgovori": {
+        "hr": [
+          "Neretva",
+          "Drina",
+          "Bosna",
+          "Una"
+        ],
+        "en": [
+          "Neretva",
+          "Drina",
+          "Bosna",
+          "Una"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "znamenitosti",
+      "tezina": 1,
+      "izvor": "https://hr.wikipedia.org/wiki/Stari_most"
+    },
+    {
+      "id": "BA-004",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji je grad 1984. bio domaćin Zimskih olimpijskih igara?",
+        "en": "Which city hosted the 1984 Winter Olympics?"
+      },
+      "odgovori": {
+        "hr": [
+          "Sarajevo",
+          "Banja Luka",
+          "Mostar",
+          "Zenica"
+        ],
+        "en": [
+          "Sarajevo",
+          "Banja Luka",
+          "Mostar",
+          "Zenica"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "sport",
+      "tezina": 1,
+      "izvor": "https://hr.wikipedia.org/wiki/ZOI_1984."
+    },
+    {
+      "id": "BA-005",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Kako se zove tradicionalna bosanska pjesma o ljubavi i čežnji, puna sjete?",
+        "en": "What is the traditional Bosnian song of love and longing, full of melancholy, called?"
+      },
+      "odgovori": {
+        "hr": [
+          "Sevdalinka",
+          "Klapa",
+          "Bećarac",
+          "Jodlanje"
+        ],
+        "en": [
+          "Sevdalinka",
+          "Klapa",
+          "Bećarac",
+          "Yodelling"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "glazba",
+      "tezina": 1,
+      "izvor": "https://hr.wikipedia.org/wiki/Sevdalinka"
+    },
+    {
+      "id": "BA-006",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji je pisac, autor romana \"Na Drini ćuprija\", dobio Nobelovu nagradu za književnost 1961.?",
+        "en": "Which writer, author of the novel \"The Bridge on the Drina\", won the Nobel Prize in Literature in 1961?"
+      },
+      "odgovori": {
+        "hr": [
+          "Ivo Andrić",
+          "Meša Selimović",
+          "Branko Ćopić",
+          "Miroslav Krleža"
+        ],
+        "en": [
+          "Ivo Andrić",
+          "Meša Selimović",
+          "Branko Ćopić",
+          "Miroslav Krleža"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "povijest",
+      "tezina": 2,
+      "izvor": "https://hr.wikipedia.org/wiki/Ivo_Andri%C4%87"
+    },
+    {
+      "id": "BA-007",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Atentat na austrougarskog prijestolonasljednika Franju Ferdinanda u Sarajevu 1914. bio je povod za koji rat?",
+        "en": "The assassination of Austro-Hungarian heir Archduke Franz Ferdinand in Sarajevo in 1914 triggered which war?"
+      },
+      "odgovori": {
+        "hr": [
+          "Prvi svjetski rat",
+          "Drugi svjetski rat",
+          "Krimski rat",
+          "Tridesetogodišnji rat"
+        ],
+        "en": [
+          "World War I",
+          "World War II",
+          "Crimean War",
+          "Thirty Years' War"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "povijest",
+      "tezina": 1,
+      "izvor": "https://hr.wikipedia.org/wiki/Sarajevski_atentat"
+    },
+    {
+      "id": "BA-008",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Kako se zove stara sarajevska čaršija, poznata po zanatskim radnjama i drvenoj česmi Sebilj?",
+        "en": "What is the old bazaar of Sarajevo, known for its craft shops and the wooden Sebilj fountain, called?"
+      },
+      "odgovori": {
+        "hr": [
+          "Baščaršija",
+          "Stradun",
+          "Kalemegdan",
+          "Korzo"
+        ],
+        "en": [
+          "Baščaršija",
+          "Stradun",
+          "Kalemegdan",
+          "Korzo"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "znamenitosti",
+      "tezina": 2,
+      "izvor": "https://hr.wikipedia.org/wiki/Ba%C5%A1%C4%8Dar%C5%A1ija"
+    },
+    {
+      "id": "BA-009",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "U kojoj se posudi tradicionalno kuha i poslužuje bosanska kava?",
+        "en": "In what pot is Bosnian coffee traditionally brewed and served?"
+      },
+      "odgovori": {
+        "hr": [
+          "U džezvi",
+          "U čajniku",
+          "U moka kuhalu",
+          "U francuskom presu"
+        ],
+        "en": [
+          "A džezva",
+          "A teapot",
+          "A moka pot",
+          "A French press"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "obicaji",
+      "tezina": 1,
+      "izvor": "https://hr.wikipedia.org/wiki/D%C5%BEezva"
+    },
+    {
+      "id": "BA-010",
+      "tip": "tocno-netocno",
+      "tekst": {
+        "hr": "Bosna i Hercegovina ima izlaz na Jadransko more kod grada Neuma.",
+        "en": "Bosnia and Herzegovina has access to the Adriatic Sea at the town of Neum."
+      },
+      "odgovori": {
+        "hr": [
+          "Točno",
+          "Netočno"
+        ],
+        "en": [
+          "True",
+          "False"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "geografija",
+      "tezina": 1,
+      "izvor": "https://hr.wikipedia.org/wiki/Neum"
+    }
+  ]
+}

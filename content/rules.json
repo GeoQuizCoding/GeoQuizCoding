@@ -1,0 +1,18 @@
+{
+  "verzija": 1,
+  "pitanjaPoKvizu": 10,
+  "zvjezdice": [
+    { "broj": 1, "minPostotak": 50 },
+    { "broj": 2, "minPostotak": 70 },
+    { "broj": 3, "minPostotak": 90 }
+  ],
+  "kontinenti": [
+    { "kod": "EU", "redoslijed": 1, "potrebnoZvjezdica": 0, "besplatno": true },
+    { "kod": "NA", "redoslijed": 2, "potrebnoZvjezdica": 30, "besplatno": false },
+    { "kod": "SA", "redoslijed": 2, "potrebnoZvjezdica": 30, "besplatno": false },
+    { "kod": "AS", "redoslijed": 3, "potrebnoZvjezdica": 70, "besplatno": false },
+    { "kod": "AF", "redoslijed": 4, "potrebnoZvjezdica": 110, "besplatno": false },
+    { "kod": "OC", "redoslijed": 5, "potrebnoZvjezdica": 150, "besplatno": false }
+  ],
+  "jezici": { "zadani": "hr", "podrzani": ["hr", "en"] }
+}

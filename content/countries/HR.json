@@ -1,0 +1,270 @@
+{
+  "iso": "HR",
+  "kontinent": "EU",
+  "naziv": {
+    "hr": "Hrvatska",
+    "en": "Croatia"
+  },
+  "znateLiDa": [
+    {
+      "hr": "Hrvatska ima više od tisuću otoka, otočića i hridi.",
+      "en": "Croatia has more than a thousand islands, islets and rocks."
+    },
+    {
+      "hr": "Hum u Istri često se naziva najmanjim gradom na svijetu.",
+      "en": "Hum in Istria is often called the smallest town in the world."
+    },
+    {
+      "hr": "Slavoljub Penkala usavršio je mehaničku olovku i nalivpero.",
+      "en": "Slavoljub Penkala perfected the mechanical pencil and the fountain pen."
+    }
+  ],
+  "pitanja": [
+    {
+      "id": "HR-001",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji je glavni grad Hrvatske?",
+        "en": "What is the capital of Croatia?"
+      },
+      "odgovori": {
+        "hr": [
+          "Zagreb",
+          "Split",
+          "Rijeka",
+          "Osijek"
+        ],
+        "en": [
+          "Zagreb",
+          "Split",
+          "Rijeka",
+          "Osijek"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "geografija",
+      "tezina": 1
+    },
+    {
+      "id": "HR-002",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji je nacionalni park poznat po 16 jezera povezanih slapovima?",
+        "en": "Which national park is famous for its 16 lakes connected by waterfalls?"
+      },
+      "odgovori": {
+        "hr": [
+          "Plitvička jezera",
+          "Krka",
+          "Kornati",
+          "Mljet"
+        ],
+        "en": [
+          "Plitvice Lakes",
+          "Krka",
+          "Kornati",
+          "Mljet"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "priroda",
+      "tezina": 1
+    },
+    {
+      "id": "HR-003",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji se odjevni predmet, danas nošen u cijelom svijetu, smatra hrvatskim doprinosom modi?",
+        "en": "Which item of clothing, worn all over the world today, is considered Croatia's contribution to fashion?"
+      },
+      "odgovori": {
+        "hr": [
+          "Kravata",
+          "Šešir",
+          "Šal",
+          "Rukavice"
+        ],
+        "en": [
+          "Necktie",
+          "Hat",
+          "Scarf",
+          "Gloves"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "obicaji",
+      "tezina": 1
+    },
+    {
+      "id": "HR-004",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji se grad naziva \"Biserom Jadrana\"?",
+        "en": "Which city is known as the \"Pearl of the Adriatic\"?"
+      },
+      "odgovori": {
+        "hr": [
+          "Dubrovnik",
+          "Zadar",
+          "Šibenik",
+          "Pula"
+        ],
+        "en": [
+          "Dubrovnik",
+          "Zadar",
+          "Šibenik",
+          "Pula"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "znamenitosti",
+      "tezina": 1
+    },
+    {
+      "id": "HR-005",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koja se rimska palača nalazi u središtu Splita?",
+        "en": "Which Roman palace stands in the centre of Split?"
+      },
+      "odgovori": {
+        "hr": [
+          "Dioklecijanova",
+          "Neronova",
+          "Augustova",
+          "Konstantinova"
+        ],
+        "en": [
+          "Diocletian's Palace",
+          "Nero's Palace",
+          "Augustus's Palace",
+          "Constantine's Palace"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "povijest",
+      "tezina": 2
+    },
+    {
+      "id": "HR-006",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koji je izumitelj rođen u Smiljanu u Lici?",
+        "en": "Which inventor was born in Smiljan in Lika?"
+      },
+      "odgovori": {
+        "hr": [
+          "Nikola Tesla",
+          "Faust Vrančić",
+          "Slavoljub Penkala",
+          "Ruđer Bošković"
+        ],
+        "en": [
+          "Nikola Tesla",
+          "Faust Vrančić",
+          "Slavoljub Penkala",
+          "Ruđer Bošković"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "povijest",
+      "tezina": 2
+    },
+    {
+      "id": "HR-007",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Koje je mjesto Hrvatska osvojila na Svjetskom prvenstvu u nogometu 2018.?",
+        "en": "What place did Croatia finish in at the 2018 FIFA World Cup?"
+      },
+      "odgovori": {
+        "hr": [
+          "Drugo",
+          "Prvo",
+          "Treće",
+          "Četvrto"
+        ],
+        "en": [
+          "Second",
+          "First",
+          "Third",
+          "Fourth"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "sport",
+      "tezina": 1
+    },
+    {
+      "id": "HR-008",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Što je soparnik?",
+        "en": "What is soparnik?"
+      },
+      "odgovori": {
+        "hr": [
+          "Pita s blitvom iz Poljica",
+          "Riblja juha",
+          "Slatki kolač s orasima",
+          "Vrsta ovčjeg sira"
+        ],
+        "en": [
+          "A Swiss chard pie from Poljica",
+          "A fish soup",
+          "A sweet walnut cake",
+          "A type of sheep's cheese"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "hrana",
+      "tezina": 2
+    },
+    {
+      "id": "HR-009",
+      "tip": "visestruki",
+      "tekst": {
+        "hr": "Iz kojeg kraja potječe klapsko pjevanje, upisano na UNESCO-ov popis nematerijalne baštine?",
+        "en": "Which region does klapa singing, inscribed on UNESCO's Intangible Cultural Heritage list, come from?"
+      },
+      "odgovori": {
+        "hr": [
+          "Dalmacija",
+          "Slavonija",
+          "Zagorje",
+          "Lika"
+        ],
+        "en": [
+          "Dalmatia",
+          "Slavonia",
+          "Zagorje",
+          "Lika"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "glazba",
+      "tezina": 2
+    },
+    {
+      "id": "HR-010",
+      "tip": "tocno-netocno",
+      "tekst": {
+        "hr": "Hrvatska je postala članica Europske unije 2013. godine.",
+        "en": "Croatia became a member of the European Union in 2013."
+      },
+      "odgovori": {
+        "hr": [
+          "Točno",
+          "Netočno"
+        ],
+        "en": [
+          "True",
+          "False"
+        ]
+      },
+      "tocan": 0,
+      "kategorija": "povijest",
+      "tezina": 1
+    }
+  ]
+}
