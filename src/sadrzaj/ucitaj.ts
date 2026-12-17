@@ -50,8 +50,11 @@ export function imaSadrzaj(iso: string): boolean {
   return (drzave.get(iso)?.pitanja.length ?? 0) > 0
 }
 
-/** Tekst na traženom jeziku (zadano: zadani jezik iz pravila). */
-export function tekst(t: Tekst, jezik: Jezik = pravila.jezici.zadani): string {
+/**
+ * Tekst na traženom jeziku. Jezik je obavezan (bez zadane vrijednosti), da se ne može
+ * slučajno prikazati zadani jezik umjesto onog koji je igrač odabrao (useJezik()).
+ */
+export function tekst(t: Tekst, jezik: Jezik): string {
   return t[jezik]
 }
 
@@ -75,7 +78,7 @@ function imePreglednika(iso: string, jezik: Jezik): string | undefined {
  * Ime države na traženom jeziku: iz sadržaja (content/countries) ako postoji,
  * inače iz preglednika; undefined ako ga ni preglednik ne zna.
  */
-export function nazivDrzave(iso: string, jezik: Jezik = pravila.jezici.zadani): string | undefined {
+export function nazivDrzave(iso: string, jezik: Jezik): string | undefined {
   const drzava = drzave.get(iso)
   return drzava ? tekst(drzava.naziv, jezik) : imePreglednika(iso, jezik)
 }

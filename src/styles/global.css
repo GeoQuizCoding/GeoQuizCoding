@@ -59,6 +59,47 @@ body {
   font-size: 1.5rem;
 }
 
+/* Izbornik jezika: desno u zaglavlju, ne pomiče naslov iz sredine. */
+.zaglavlje {
+  position: relative;
+}
+
+.izbor-jezika {
+  position: absolute;
+  top: 50%;
+  right: var(--razmak);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.izbor-jezika__izbornik {
+  font: inherit;
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  background: var(--boja-zaglavlje);
+  color: var(--boja-zaglavlje-tekst);
+  cursor: pointer;
+}
+
+/* Na uskom ekranu nema mjesta za riječ "Jezik": ostaje samo izbornik (oznaka i dalje postoji za čitač ekrana). */
+@media (max-width: 480px) {
+  .izbor-jezika__oznaka {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .zaglavlje__naslov {
+    text-align: left;
+  }
+}
+
 .sadrzaj {
   width: 100%;
   max-width: var(--max-sirina);

@@ -5,7 +5,7 @@ import { izracunajZvjezdice } from '../igra/zvjezdice.ts'
 import type { KodKontinenta } from '../karta/tipovi.ts'
 import Zvjezdice from '../komponente/Zvjezdice.tsx'
 import KarticaZnateLiDa from '../komponente/KarticaZnateLiDa.tsx'
-import { tekstovi } from '../i18n/hr.ts'
+import { useJezik } from '../i18n/jezik.ts'
 
 interface EkranRezultatProps {
   iso: string
@@ -28,6 +28,7 @@ export default function EkranRezultat({
   onIgrajPonovno,
   onNatrag,
 }: EkranRezultatProps) {
+  const { t, jezik } = useJezik()
   const pravila = dohvatiPravila()
   const zvjezdice = izracunajZvjezdice(tocnih, ukupno, pravila)
   const najvise = Math.max(...pravila.zvjezdice.map((z) => z.broj))
@@ -35,17 +36,17 @@ export default function EkranRezultat({
 
   return (
     <section className="ekran rezultat">
-      <h2 className="ekran__naslov">{tekstovi.rezultat.naslov(nazivDrzave(iso) ?? iso)}</h2>
-      {noviRekord && <p className="rezultat__rekord">{tekstovi.rezultat.noviRekord}</p>}
-      <p className="rezultat__broj">{tekstovi.rezultat.tocnih(tocnih, ukupno)}</p>
+      <h2 className="ekran__naslov">{t.rezultat.naslov(nazivDrzave(iso, jezik) ?? iso)}</h2>
+      {noviRekord && <p className="rezultat__rekord">{t.rezultat.noviRekord}</p>}
+      <p className="rezultat__broj">{t.rezultat.tocnih(tocnih, ukupno)}</p>
       <Zvjezdice broj={zvjezdice} od={najvise} />
-      <p className="rezultat__poruka">{tekstovi.rezultat.poruke[zvjezdice]}</p>
+      <p className="rezultat__poruka">{t.rezultat.poruke[zvjezdice]}</p>
       {prijasnjeZvjezdice > zvjezdice && (
-        <p className="rezultat__zadrzano">{tekstovi.rezultat.zadrzano(prijasnjeZvjezdice)}</p>
+        <p className="rezultat__zadrzano">{t.rezultat.zadrzano(prijasnjeZvjezdice)}</p>
       )}
       {otkljucani.length > 0 && (
         <p className="rezultat__otkljucano" role="status">
-          {tekstovi.rezultat.otkljucano(otkljucani)}
+          {t.rezultat.otkljucano(otkljucani)}
         </p>
       )}
 
@@ -53,10 +54,10 @@ export default function EkranRezultat({
 
       <div className="gumbi">
         <button type="button" className="gumb" onClick={onIgrajPonovno}>
-          {tekstovi.rezultat.igrajPonovno}
+          {t.rezultat.igrajPonovno}
         </button>
         <button type="button" className="gumb gumb--sporedni" onClick={onNatrag}>
-          {tekstovi.rezultat.natrag}
+          {t.rezultat.natrag}
         </button>
       </div>
     </section>

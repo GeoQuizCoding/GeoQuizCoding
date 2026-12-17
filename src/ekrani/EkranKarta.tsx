@@ -10,9 +10,10 @@ import { dohvatiPravila, imaSadrzaj, nazivDrzave } from '../sadrzaj/ucitaj.ts'
 import { jeKontinentOtkljucan, nedostajeZvjezdica, sljedeciCilj } from '../igra/otkljucavanje.ts'
 import { ukupnoZvjezdica, zvjezdiceDrzave } from '../napredak/logika.ts'
 import type { Napredak } from '../napredak/tipovi.ts'
+import type { Jezik } from '../sadrzaj/shema.ts'
 import { BOJA_ZAKLJUCANO, BOJE_OSVOJENO, bojaIgre, bojaUskoro } from './bojeIgre.ts'
 import Potvrda from '../komponente/Potvrda.tsx'
-import { tekstovi } from '../i18n/hr.ts'
+import { useJezik } from '../i18n/jezik.ts'
 
 interface EkranKartaProps {
   napredak: Napredak
@@ -29,10 +30,11 @@ const TRAJANJE_PORUKE_MS = 3500
 const pravila = dohvatiPravila()
 const najviseZvjezdica = Math.max(...pravila.zvjezdice.map((z) => z.broj))
 
-// Ime na hrvatskom (iz sadržaja ili preglednika); ako ga nema, englesko ime s karte.
-const hrvatskiNaziv = (d: DrzavaNaKarti) => (d.iso && nazivDrzave(d.iso)) || d.naziv
+// Ime na odabranom jeziku (iz sadržaja ili preglednika); ako ga nema, englesko ime s karte.
+const nazivNaJeziku = (d: DrzavaNaKarti, jezik: Jezik) => (d.iso && nazivDrzave(d.iso, jezik)) || d.naziv
 
 export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak }: EkranKartaProps) {
+  const { t, jezik } = useJezik()
   const [stanje, setStanje] = useState<StanjeKarte>({ vrsta: 'ucitavanje' })
   const [pokusaj, setPokusaj] = useState(0)
   const [poruka, setPoruka] = useState<string | null>(null)
@@ -78,24 +80,24 @@ export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak
 
   const naslovDrzave = useCallback(
     (d: DrzavaNaKarti) => {
-      const naziv = hrvatskiNaziv(d)
-      if (!jeKontinentOtkljucan(d.kontinent, pravila, ukupno)) return tekstovi.karta.naslovZakljucano(naziv)
-      if (!d.iso || !imaSadrzaj(d.iso)) return tekstovi.karta.naslovUskoro(naziv)
-      return tekstovi.karta.naslovSaZvjezdicama(naziv, zvjezdiceDrzave(napredak, d.iso), najviseZvjezdica)
+      const naziv = nazivNaJeziku(d, jezik)
+      if (!jeKontinentOtkljucan(d.kontinent, pravila, ukupno)) return t.karta.naslovZakljucano(naziv)
+      if (!d.iso || !imaSadrzaj(d.iso)) return t.karta.naslovUskoro(naziv)
+      return t.karta.naslovSaZvjezdicama(naziv, zvjezdiceDrzave(napredak, d.iso), najviseZvjezdica)
     },
-    [napredak, ukupno],
+    [napredak, ukupno, t, jezik],
   )
 
   const naKlikDrzave = useCallback(
     (d: DrzavaNaKarti) => {
       if (!d.iso) return
       const nedostaje = nedostajeZvjezdica(d.kontinent, pravila, ukupno)
-      if (nedostaje === null || d.kontinent === null) return pokaziPoruku(tekstovi.karta.izvanIgre)
-      if (nedostaje > 0) return pokaziPoruku(tekstovi.karta.zakljucano(nedostaje, d.kontinent))
-      if (!imaSadrzaj(d.iso)) return pokaziPoruku(tekstovi.karta.uskoro(hrvatskiNaziv(d)))
+      if (nedostaje === null || d.kontinent === null) return pokaziPoruku(t.karta.izvanIgre)
+      if (nedostaje > 0) return pokaziPoruku(t.karta.zakljucano(nedostaje, d.kontinent))
+      if (!imaSadrzaj(d.iso)) return pokaziPoruku(t.karta.uskoro(nazivNaJeziku(d, jezik)))
       onOdaberiDrzavu(d.iso)
     },
-    [onOdaberiDrzavu, pokaziPoruku, ukupno],
+    [onOdaberiDrzavu, pokaziPoruku, ukupno, t, jezik],
   )
 
   // Legenda: kontinenti (siva + lokot ako su zaključani) i značenje boja igre.
@@ -104,16 +106,16 @@ export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak
   return (
     <section className="ekran ekran--karta">
       <div className="traka-napretka">
-        <span className="traka-napretka__ukupno" aria-label={tekstovi.karta.ukupnoZvjezdica(ukupno)}>
+        <span className="traka-napretka__ukupno" aria-label={t.karta.ukupnoZvjezdica(ukupno)}>
           <span aria-hidden="true">★ {ukupno}</span>
         </span>
         <span className="traka-napretka__cilj">
-          {cilj ? tekstovi.karta.cilj(cilj.nedostaje, cilj.kodovi) : tekstovi.karta.sveOtkljucano}
+          {cilj ? t.karta.cilj(cilj.nedostaje, cilj.kodovi) : t.karta.sveOtkljucano}
         </span>
         <button
           type="button"
           className="karta__gumb traka-napretka__postavke"
-          aria-label={tekstovi.karta.postavke}
+          aria-label={t.karta.postavke}
           aria-expanded={postavkeOtvorene}
           onClick={() => setPostavkeOtvorene((o) => !o)}
         >
@@ -128,26 +130,26 @@ export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak
             className="gumb gumb--opasno gumb--malen"
             onClick={() => setPitaBrisanje(true)}
           >
-            {tekstovi.karta.obrisiNapredak}
+            {t.karta.obrisiNapredak}
           </button>
           <button type="button" className="gumb gumb--sporedni gumb--malen" onClick={() => setPostavkeOtvorene(false)}>
-            {tekstovi.karta.zatvori}
+            {t.karta.zatvori}
           </button>
         </div>
       )}
 
-      <h2 className="ekran__naslov">{tekstovi.karta.naslov}</h2>
-      <p className="ekran__opis">{tekstovi.karta.opis}</p>
+      <h2 className="ekran__naslov">{t.karta.naslov}</h2>
+      <p className="ekran__opis">{t.karta.opis}</p>
 
       {stanje.vrsta === 'ucitavanje' && (
         <div className="karta-poruka" role="status">
-          {tekstovi.karta.ucitavam}
+          {t.karta.ucitavam}
         </div>
       )}
 
       {stanje.vrsta === 'greska' && (
         <div className="karta-poruka" role="alert">
-          <p>{tekstovi.karta.greska}</p>
+          <p>{t.karta.greska}</p>
           <button
             type="button"
             className="gumb"
@@ -156,7 +158,7 @@ export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak
               setPokusaj((n) => n + 1)
             }}
           >
-            {tekstovi.karta.pokusajPonovno}
+            {t.karta.pokusajPonovno}
           </button>
         </div>
       )}
@@ -175,8 +177,8 @@ export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak
               {poruka && <p className="obavijest">{poruka}</p>}
             </div>
           </div>
-          <p className="karta-uputa">{tekstovi.karta.uputa}</p>
-          <ul className="legenda" aria-label={tekstovi.karta.legenda}>
+          <p className="karta-uputa">{t.karta.uputa}</p>
+          <ul className="legenda" aria-label={t.karta.legenda}>
             {legenda.map(({ kod, otkljucan }) => (
               <li key={kod} className={`legenda__stavka ${otkljucan ? '' : 'legenda__stavka--zakljucano'}`}>
                 <span
@@ -184,19 +186,19 @@ export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak
                   style={{ background: otkljucan ? bojaKontinenta(kod) : BOJA_ZAKLJUCANO }}
                   aria-hidden="true"
                 />
-                {tekstovi.kontinenti[kod]}
-                {!otkljucan && <span aria-label={tekstovi.karta.legendaZakljucano}> 🔒</span>}
+                {t.kontinenti[kod]}
+                {!otkljucan && <span aria-label={t.karta.legendaZakljucano}> 🔒</span>}
               </li>
             ))}
           </ul>
           <ul className="legenda legenda--igra">
             <li className="legenda__stavka">
               <span className="legenda__boja" style={{ background: BOJE_OSVOJENO[3] }} aria-hidden="true" />
-              {tekstovi.karta.legendaOsvojeno}
+              {t.karta.legendaOsvojeno}
             </li>
             <li className="legenda__stavka">
               <span className="legenda__boja" style={{ background: bojaUskoro('EU') }} aria-hidden="true" />
-              {tekstovi.karta.legendaUskoro}
+              {t.karta.legendaUskoro}
             </li>
           </ul>
         </>
@@ -204,15 +206,15 @@ export default function EkranKarta({ napredak, onOdaberiDrzavu, onObrisiNapredak
 
       {pitaBrisanje && (
         <Potvrda
-          naslov={tekstovi.karta.obrisiNaslov}
-          opis={tekstovi.karta.obrisiOpis}
-          tekstDa={tekstovi.karta.obrisiDa}
-          tekstNe={tekstovi.karta.obrisiNe}
+          naslov={t.karta.obrisiNaslov}
+          opis={t.karta.obrisiOpis}
+          tekstDa={t.karta.obrisiDa}
+          tekstNe={t.karta.obrisiNe}
           onDa={() => {
             onObrisiNapredak()
             setPitaBrisanje(false)
             setPostavkeOtvorene(false)
-            pokaziPoruku(tekstovi.karta.obrisano)
+            pokaziPoruku(t.karta.obrisano)
           }}
           onNe={() => setPitaBrisanje(false)}
         />

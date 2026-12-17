@@ -9,7 +9,8 @@ import { dohvatiDrzavu, dohvatiPravila } from './sadrzaj/ucitaj.ts'
 import { jeKontinentOtkljucan, noviOtkljucani } from './igra/otkljucavanje.ts'
 import { useNapredak } from './napredak/useNapredak.ts'
 import { ukupnoZvjezdica } from './napredak/logika.ts'
-import { tekstovi } from './i18n/hr.ts'
+import { useJezik } from './i18n/jezik.ts'
+import IzborJezika from './komponente/IzborJezika.tsx'
 import ZastitaOdPada from './komponente/ZastitaOdPada.tsx'
 
 type Ekran =
@@ -28,6 +29,7 @@ type Ekran =
 const pravila = dohvatiPravila()
 
 export default function App() {
+  const { t } = useJezik()
   const [ekran, setEkran] = useState<Ekran>({ vrsta: 'karta' })
   const { napredak, zabiljezi, obrisi } = useNapredak(pravila)
   const ukupnoZvj = ukupnoZvjezdica(napredak)
@@ -60,7 +62,9 @@ export default function App() {
   return (
     <div className="aplikacija">
       <header className="zaglavlje">
-        <h1 className="zaglavlje__naslov">{tekstovi.aplikacija.naslov}</h1>
+        <h1 className="zaglavlje__naslov">{t.aplikacija.naslov}</h1>
+        {/* Jezik se mijenja samo na karti: kviz u tijeku ostaje na jeziku na kojem je počeo. */}
+        {ekran.vrsta === 'karta' && <IzborJezika />}
       </header>
 
       <main className="sadrzaj">

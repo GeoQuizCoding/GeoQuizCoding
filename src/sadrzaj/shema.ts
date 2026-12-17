@@ -144,7 +144,7 @@ export const PravilaShema = z
         }),
       )
       .min(1),
-    jezici: z.object({ zadani: z.literal('hr'), podrzani: z.array(z.enum(JEZICI)).min(1) }),
+    jezici: z.object({ zadani: z.enum(JEZICI), podrzani: z.array(z.enum(JEZICI)).min(1) }),
   })
   .strict()
   .superRefine((r, ctx) => {

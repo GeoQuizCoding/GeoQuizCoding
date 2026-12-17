@@ -14,7 +14,7 @@ Format je točno opisan zod shemama u `src/sadrzaj/shema.ts`. **Nakon svake prom
 | `pitanjaPoKvizu` | koliko pitanja ima jedan kviz (država s manje pitanja daje upozorenje) |
 | `zvjezdice` | `{ broj, minPostotak }` poredano rastuće: npr. 70 % točnih i više daje 2 zvjezdice |
 | `kontinenti` | `{ kod, redoslijed, potrebnoZvjezdica, besplatno }`; `potrebnoZvjezdica` je **ukupan** broj skupljenih zvjezdica; kontinent s redoslijedom 1 mora biti besplatan i tražiti 0 |
-| `jezici` | zadani jezik (`hr`) i podržani jezici |
+| `jezici` | zadani jezik (za igrače čiji preglednik nije ni na jednom podržanom jeziku) i podržani jezici (nude se u izborniku jezika) |
 
 Kodovi kontinenata: `EU` Europa, `AS` Azija, `AF` Afrika, `NA` Sjeverna Amerika, `SA` Južna Amerika, `OC` Oceanija, `AN` Antarktika.
 
