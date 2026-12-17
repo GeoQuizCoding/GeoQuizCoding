@@ -127,4 +127,11 @@ export const tekstovi = {
     zadrzano: (zvjezdice: number) => `Država zadržava najbolji rezultat: ${'★'.repeat(zvjezdice)}`,
     otkljucano: (kodovi: KodKontinenta[]) => `🔓 Otključao si ${kontinentiAkuzativ(kodovi)}!`,
   },
+  // Zamjenski ekran kad se dio igre sruši (komponente/ZastitaOdPada.tsx).
+  greska: {
+    naslov: 'Nešto je pošlo po zlu',
+    opis: 'Ovaj dio igre se nije uspio prikazati. Tvoj napredak je spremljen.',
+    natragNaKartu: 'Natrag na kartu',
+    ucitajPonovno: 'Učitaj ponovno',
+  },
 }

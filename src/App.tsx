@@ -10,6 +10,7 @@ import { jeKontinentOtkljucan, noviOtkljucani } from './igra/otkljucavanje.ts'
 import { useNapredak } from './napredak/useNapredak.ts'
 import { ukupnoZvjezdica } from './napredak/logika.ts'
 import { tekstovi } from './i18n/hr.ts'
+import ZastitaOdPada from './komponente/ZastitaOdPada.tsx'
 
 type Ekran =
   | { vrsta: 'karta' }
@@ -63,31 +64,35 @@ export default function App() {
       </header>
 
       <main className="sadrzaj">
-        {ekran.vrsta === 'karta' && (
-          <EkranKarta napredak={napredak} onOdaberiDrzavu={otvoriKviz} onObrisiNapredak={obrisi} />
-        )}
+        {/* Ako se ekran sruši pri crtanju, igrač vidi poruku i gumb natrag na kartu umjesto bijele stranice.
+            key: svaki novi ekran kreće s čistom zaštitom. Na samoj karti nema "natrag na kartu", samo ponovno učitavanje. */}
+        <ZastitaOdPada key={ekran.vrsta} onPovratak={ekran.vrsta === 'karta' ? undefined : naKartu}>
+          {ekran.vrsta === 'karta' && (
+            <EkranKarta napredak={napredak} onOdaberiDrzavu={otvoriKviz} onObrisiNapredak={obrisi} />
+          )}
 
-        {/* Dvostruka zaštita: kviz za zaključani kontinent se ne prikazuje ni kad bi stanje nekako bilo 'kviz'. */}
-        {ekran.vrsta === 'kviz' && smijeIgrati(ekran.iso) && (
-          <EkranKviz
-            iso={ekran.iso}
-            onZavrsi={(tocnih, ukupno) => zavrsiKviz(ekran.iso, tocnih, ukupno)}
-            onOdustani={naKartu}
-          />
-        )}
+          {/* Dvostruka zaštita: kviz za zaključani kontinent se ne prikazuje ni kad bi stanje nekako bilo 'kviz'. */}
+          {ekran.vrsta === 'kviz' && smijeIgrati(ekran.iso) && (
+            <EkranKviz
+              iso={ekran.iso}
+              onZavrsi={(tocnih, ukupno) => zavrsiKviz(ekran.iso, tocnih, ukupno)}
+              onOdustani={naKartu}
+            />
+          )}
 
-        {ekran.vrsta === 'rezultat' && (
-          <EkranRezultat
-            iso={ekran.iso}
-            tocnih={ekran.tocnih}
-            ukupno={ekran.ukupno}
-            noviRekord={ekran.noviRekord}
-            prijasnjeZvjezdice={ekran.prijasnjeZvjezdice}
-            otkljucani={ekran.otkljucani}
-            onIgrajPonovno={() => otvoriKviz(ekran.iso)}
-            onNatrag={naKartu}
-          />
-        )}
+          {ekran.vrsta === 'rezultat' && (
+            <EkranRezultat
+              iso={ekran.iso}
+              tocnih={ekran.tocnih}
+              ukupno={ekran.ukupno}
+              noviRekord={ekran.noviRekord}
+              prijasnjeZvjezdice={ekran.prijasnjeZvjezdice}
+              otkljucani={ekran.otkljucani}
+              onIgrajPonovno={() => otvoriKviz(ekran.iso)}
+              onNatrag={naKartu}
+            />
+          )}
+        </ZastitaOdPada>
       </main>
     </div>
   )
