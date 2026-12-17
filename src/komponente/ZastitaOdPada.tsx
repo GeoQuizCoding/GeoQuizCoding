@@ -3,9 +3,9 @@
 // Hvata samo greške pri crtanju; greške u klikovima i učitavanju hvataju se zasebno
 // (vidi src/greske/prijavi.ts).
 // Mora biti klasa: React zasad nema funkcijski oblik za ovo.
-import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { Component, type ContextType, type ErrorInfo, type ReactNode } from 'react'
 import { prijaviGresku } from '../greske/prijavi.ts'
-import { tekstovi } from '../i18n/hr.ts'
+import { JezikKontekst } from '../i18n/jezik.ts'
 
 interface ZastitaOdPadaProps {
   children: ReactNode
@@ -18,6 +18,10 @@ interface ZastitaOdPadaStanje {
 }
 
 export default class ZastitaOdPada extends Component<ZastitaOdPadaProps, ZastitaOdPadaStanje> {
+  // Klasa ne može zvati useJezik(), pa jezik čita ovako (isti podatak, stariji način).
+  static contextType = JezikKontekst
+  declare context: ContextType<typeof JezikKontekst>
+
   state: ZastitaOdPadaStanje = { palo: false }
 
   static getDerivedStateFromError(): ZastitaOdPadaStanje {
@@ -35,15 +39,16 @@ export default class ZastitaOdPada extends Component<ZastitaOdPadaProps, Zastita
 
   render() {
     if (!this.state.palo) return this.props.children
+    const { t } = this.context
 
     return (
       <section className="ekran" role="alert">
-        <h2 className="ekran__naslov">{tekstovi.greska.naslov}</h2>
-        <p className="ekran__opis">{tekstovi.greska.opis}</p>
+        <h2 className="ekran__naslov">{t.greska.naslov}</h2>
+        <p className="ekran__opis">{t.greska.opis}</p>
         <div className="gumbi">
           {this.props.onPovratak && (
             <button type="button" className="gumb" onClick={this.povratak} autoFocus>
-              {tekstovi.greska.natragNaKartu}
+              {t.greska.natragNaKartu}
             </button>
           )}
           <button
@@ -51,7 +56,7 @@ export default class ZastitaOdPada extends Component<ZastitaOdPadaProps, Zastita
             className={this.props.onPovratak ? 'gumb gumb--sporedni' : 'gumb'}
             onClick={() => window.location.reload()}
           >
-            {tekstovi.greska.ucitajPonovno}
+            {t.greska.ucitajPonovno}
           </button>
         </div>
       </section>

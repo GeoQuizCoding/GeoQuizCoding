@@ -6,7 +6,7 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import type { DrzavaNaKarti, DrzaveKarte } from './tipovi.ts'
-import { tekstovi } from '../i18n/hr.ts'
+import { useJezik } from '../i18n/jezik.ts'
 
 interface KartaSvijetaProps {
   drzave: DrzaveKarte // već učitani podaci
@@ -40,6 +40,7 @@ export default function KartaSvijeta({
   const okvirRef = useRef<HTMLDivElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const [tooltip, setTooltip] = useState<Tooltip | null>(null)
+  const { t } = useJezik()
 
   // Putanje (atribut 'd') računamo jednom. Projekcija se namješta prema svim
   // državama osim Antarktike, da naseljeni svijet dobije što više mjesta.
@@ -167,7 +168,7 @@ export default function KartaSvijeta({
         className="karta__svg"
         viewBox={`0 0 ${SIRINA} ${VISINA}`}
         role="img"
-        aria-label={tekstovi.karta.opisKarte}
+        aria-label={t.karta.opisKarte}
       >
         <rect className="karta__more" width={SIRINA} height={VISINA} />
         <g
@@ -182,13 +183,13 @@ export default function KartaSvijeta({
       </svg>
 
       <div className="karta__kontrole">
-        <button type="button" className="karta__gumb" onClick={() => povecaj(1.6)} aria-label={tekstovi.karta.povecaj}>
+        <button type="button" className="karta__gumb" onClick={() => povecaj(1.6)} aria-label={t.karta.povecaj}>
           +
         </button>
-        <button type="button" className="karta__gumb" onClick={() => povecaj(1 / 1.6)} aria-label={tekstovi.karta.smanji}>
+        <button type="button" className="karta__gumb" onClick={() => povecaj(1 / 1.6)} aria-label={t.karta.smanji}>
           −
         </button>
-        <button type="button" className="karta__gumb" onClick={vratiPrikaz} aria-label={tekstovi.karta.cijeliSvijet}>
+        <button type="button" className="karta__gumb" onClick={vratiPrikaz} aria-label={t.karta.cijeliSvijet}>
           ⟲
         </button>
       </div>

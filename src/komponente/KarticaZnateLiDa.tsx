@@ -4,13 +4,14 @@ import { useState } from 'react'
 import type { Tekst } from '../sadrzaj/shema.ts'
 import { tekst } from '../sadrzaj/ucitaj.ts'
 import { nasumicniElement } from '../igra/nasumicno.ts'
-import { tekstovi } from '../i18n/hr.ts'
+import { useJezik } from '../i18n/jezik.ts'
 
 interface KarticaZnateLiDaProps {
   cinjenice: Tekst[]
 }
 
 export default function KarticaZnateLiDa({ cinjenice }: KarticaZnateLiDaProps) {
+  const { t, jezik } = useJezik()
   const [cinjenica] = useState(() => nasumicniElement(cinjenice))
   if (!cinjenica) return null
 
@@ -18,9 +19,9 @@ export default function KarticaZnateLiDa({ cinjenice }: KarticaZnateLiDaProps) {
     <aside className="znate-li-da">
       <h3 className="znate-li-da__naslov">
         <span aria-hidden="true">💡 </span>
-        {tekstovi.rezultat.znateLiDa}
+        {t.rezultat.znateLiDa}
       </h3>
-      <p className="znate-li-da__tekst">{tekst(cinjenica)}</p>
+      <p className="znate-li-da__tekst">{tekst(cinjenica, jezik)}</p>
     </aside>
   )
 }

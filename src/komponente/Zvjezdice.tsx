@@ -1,6 +1,6 @@
 // Tri zvjezdice: upaljene (★ zlatne) i ugašene (☆ sive). Upaljene se pale redom
 // s kratkom animacijom (CSS); uz prefers-reduced-motion animacije nema.
-import { tekstovi } from '../i18n/hr.ts'
+import { useJezik } from '../i18n/jezik.ts'
 
 interface ZvjezdiceProps {
   broj: number // koliko je upaljeno
@@ -8,8 +8,9 @@ interface ZvjezdiceProps {
 }
 
 export default function Zvjezdice({ broj, od = 3 }: ZvjezdiceProps) {
+  const { t } = useJezik()
   return (
-    <div className="zvjezdice" role="img" aria-label={tekstovi.rezultat.zvjezdice(broj, od)}>
+    <div className="zvjezdice" role="img" aria-label={t.rezultat.zvjezdice(broj, od)}>
       {Array.from({ length: od }, (_, i) => {
         const upaljena = i < broj
         return (

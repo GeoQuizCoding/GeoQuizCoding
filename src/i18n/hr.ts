@@ -1,5 +1,7 @@
-// Svi tekstovi koje korisnik vidi, na hrvatskom. Engleski (en.ts) dolazi kasnije
-// u istom obliku, pa komponente ne smiju imati tekst upisan izravno.
+// Svi tekstovi koje korisnik vidi, na hrvatskom. Ovaj rječnik je "glavni": njegov oblik
+// (tip Tekstovi) mora imati i svaki drugi jezik (en.ts), inače provjera tipova ne prolazi.
+// Komponente ne uvoze ovu datoteku izravno, nego tekstove dobivaju preko useJezik() (jezik.tsx),
+// pa igrač vidi jezik koji je sam odabrao.
 import type { KodKontinenta } from '../karta/tipovi.ts'
 import type { Kategorija } from '../sadrzaj/shema.ts'
 
@@ -33,7 +35,7 @@ function spojiKontinente(kodovi: KodKontinenta[], padez: Record<KodKontinenta, s
 const kontinentiGenitiv = (kodovi: KodKontinenta[]) => spojiKontinente(kodovi, GENITIV)
 const kontinentiAkuzativ = (kodovi: KodKontinenta[]) => spojiKontinente(kodovi, AKUZATIV)
 
-export const tekstovi = {
+export const hr = {
   aplikacija: {
     naslov: 'Osvajanje svijeta',
   },
@@ -73,6 +75,7 @@ export const tekstovi = {
     obrisiNe: 'Odustani',
     obrisano: 'Napredak je obrisan.',
     zatvori: 'Zatvori',
+    jezik: 'Jezik',
   },
   kontinenti: {
     EU: 'Europa',
@@ -118,7 +121,7 @@ export const tekstovi = {
     tocnih: (tocnih: number, ukupno: number) => `${tocnih} / ${ukupno} točnih`,
     zvjezdice: (broj: number, od: number) => `${broj} od ${od} zvjezdice`,
     // Poruka prema broju zvjezdica (indeks = broj zvjezdica).
-    poruke: ['Gotovo! Pokušaj ponovno.', 'Dobar početak!', 'Vrlo dobro!', 'Odlično, država je tvoja!'] as const,
+    poruke: ['Gotovo! Pokušaj ponovno.', 'Dobar početak!', 'Vrlo dobro!', 'Odlično, država je tvoja!'] as [string, string, string, string],
     znateLiDa: 'Znate li da...',
     igrajPonovno: 'Igraj ponovno',
     natrag: 'Natrag na kartu',
@@ -135,3 +138,6 @@ export const tekstovi = {
     ucitajPonovno: 'Učitaj ponovno',
   },
 }
+
+/** Oblik rječnika tekstova: svaki jezik mora imati iste ključeve i iste funkcije. */
+export type Tekstovi = typeof hr

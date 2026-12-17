@@ -49,3 +49,25 @@ export function obrisiNapredak(): void {
     console.warn('Napredak nije obrisan.', greska)
   }
 }
+
+// Jezik sučelja spremamo pod ZASEBNIM ključem, ne u zapis napretka: zapis napretka zasad
+// nema nadogradnju (verzija 1), pa bi novo polje u njemu svim igračima obrisalo zvjezdice.
+export const KLJUC_JEZIKA = 'osvajanje-svijeta:jezik'
+
+/** Jezik koji je igrač zadnji odabrao (kao tekst, neprovjeren), ili null ako ga nema. */
+export function ucitajJezik(): string | null {
+  try {
+    return globalThis.localStorage.getItem(KLJUC_JEZIKA)
+  } catch {
+    return null
+  }
+}
+
+/** Zapamti odabrani jezik. Ako ne uspije, igra radi dalje (jezik se samo neće pamtiti). */
+export function spremiJezik(jezik: string): void {
+  try {
+    globalThis.localStorage.setItem(KLJUC_JEZIKA, jezik)
+  } catch (greska) {
+    console.warn('Jezik nije spremljen.', greska)
+  }
+}
