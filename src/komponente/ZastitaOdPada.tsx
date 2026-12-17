@@ -29,7 +29,7 @@ export default class ZastitaOdPada extends Component<ZastitaOdPadaProps, Zastita
   }
 
   componentDidCatch(greska: Error, info: ErrorInfo): void {
-    prijaviGresku('prikaz', greska, info.componentStack ?? undefined)
+    prijaviGresku('prikaz', greska, `Ekran se srušio pri crtanju. Gdje:${info.componentStack ?? ' nepoznato'}`)
   }
 
   private povratak = () => {
